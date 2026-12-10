@@ -1,111 +1,182 @@
-:root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+@import "tailwindcss";
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
-
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
+    --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   }
 
-  #social .button-icon {
-    filter: invert(1) brightness(2);
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    background-color: #eef1f5;
+    color: #0f172a;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
   }
 }
 
-body {
-  margin: 0;
-}
-
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
-}
-
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
-}
-
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
+@keyframes heroTitleColorShift {
+  0%, 100% {
+    color: #fbbf24;
+    text-shadow: 0 0 20px rgba(245, 158, 11, 0.2);
+  }
+  50% {
+    color: #34d399;
+    text-shadow: 0 0 24px rgba(16, 185, 129, 0.24);
   }
 }
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
+
+.hero-title-highlight {
+  color: #fbbf24;
+  animation: heroTitleColorShift 6s ease-in-out infinite;
+}
+
+/* =========================================================
+   1. CARD BORDER ANIMATION EFFECT (Light Satin + Copper/Emerald Trace)
+   ========================================================= */
+@property --border-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes borderRotate {
+  to {
+    --border-angle: 360deg;
   }
 }
-p {
-  margin: 0;
+
+.animated-border-card {
+  position: relative;
+  border-radius: 1rem;
+  background: linear-gradient(145deg, #f8f9fb, #eff2f6);
+  box-shadow:
+    0 8px 28px -8px rgba(15, 23, 42, 0.08),
+    0 2px 6px -1px rgba(15, 23, 42, 0.04);
+  isolation: isolate;
 }
 
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
+.animated-border-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(
+    from var(--border-angle),
+    rgba(217, 119, 6, 0.14) 0deg,
+    rgba(217, 119, 6, 0.85) 60deg,
+    rgba(5, 150, 105, 0.7) 120deg,
+    rgba(148, 163, 184, 0.25) 200deg,
+    rgba(217, 119, 6, 0.14) 360deg
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: borderRotate 6s linear infinite;
+  opacity: 0.55;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+  z-index: 1;
 }
 
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+.animated-border-card:hover::before,
+.animated-border-card:focus-within::before {
+  opacity: 1;
+  animation-duration: 3s;
+}
+
+/* =========================================================
+   2. ABOUT SECTION ANIMATED BACKGROUND EFFECT (Daylight Blueprint)
+   ========================================================= */
+@keyframes gridDrift {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(48px, 48px, 0);
+  }
+}
+
+@keyframes orbFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translate3d(30px, -24px, 0) scale(1.1);
+    opacity: 0.7;
+  }
+}
+
+@keyframes pulseLine {
+  0% {
+    stroke-dashoffset: 600;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.about-animated-grid {
+  background-image:
+    linear-gradient(to right, rgba(15, 23, 42, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.055) 1px, transparent 1px);
+  background-size: 48px 48px;
+  animation: gridDrift 18s linear infinite;
+}
+
+.about-orb-amber {
+  animation: orbFloat 11s ease-in-out infinite;
+}
+
+.about-orb-emerald {
+  animation: orbFloat 14s ease-in-out infinite reverse;
+}
+
+.about-circuit-path {
+  stroke-dasharray: 120 480;
+  animation: pulseLine 7s linear infinite;
+}
+
+/* =========================================================
+   3. FOOTER AMBIENT GLOW
+   ========================================================= */
+@keyframes footerGlowDrift {
+  0%, 100% {
+    background-position: 0% 0%, 100% 100%;
+  }
+  50% {
+    background-position: 35% 45%, 65% 55%;
+  }
+}
+
+.footer-ambient-glow {
+  background-color: #0b0e11;
+  background-image:
+    radial-gradient(ellipse 75% 100% at 0% 0%, rgba(245, 158, 11, 0.12), transparent 70%),
+    radial-gradient(ellipse 65% 90% at 100% 100%, rgba(16, 185, 129, 0.1), transparent 72%);
+  background-size: 150% 150%, 150% 150%;
+  animation: footerGlowDrift 20s ease-in-out infinite;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .hero-title-highlight {
+    animation: none !important;
+    color: #fbbf24;
+    text-shadow: none;
+  }
+
+  .animated-border-card::before,
+  .about-animated-grid,
+  .about-orb-amber,
+  .about-orb-emerald,
+  .about-circuit-path,
+  .footer-ambient-glow {
+    animation: none !important;
+  }
 }
