@@ -11,6 +11,8 @@ import {
   Award,
   Truck,
   ArrowUpRight,
+  Cable,
+  Recycle,
 } from 'lucide-react';
 import SectionHeading from '../common/SectionHeading';
 import { siteData } from '../../data/siteData';
@@ -26,6 +28,8 @@ const iconMap = {
   MapPin,
   Award,
   Truck,
+  Cable,
+  Recycle,
 };
 
 export default function Services() {

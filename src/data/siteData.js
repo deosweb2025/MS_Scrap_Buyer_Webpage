@@ -101,7 +101,7 @@ export const siteData = {
   services: [
     {
       id: 'office-scrap',
-      title: 'Office Scrap Buyer in Kolkata',
+      title: 'Office Scrap Buyer',
       shortTag: 'Commercial Clearance',
       icon: 'Building2',
       description:
@@ -109,7 +109,7 @@ export const siteData = {
     },
     {
       id: 'computer-scrap',
-      title: 'Computer Scrap Buyer in Kolkata',
+      title: 'Computer Scrap Buyer',
       shortTag: 'IT & E-Waste',
       icon: 'Cpu',
       description:
@@ -117,7 +117,7 @@ export const siteData = {
     },
     {
       id: 'battery-scrap',
-      title: 'Battery Scrap Buyer in Kolkata',
+      title: 'Battery Scrap Buyer',
       shortTag: 'Power & Inverter',
       icon: 'BatteryCharging',
       description:
@@ -125,7 +125,7 @@ export const siteData = {
     },
     {
       id: 'industrial-scrap',
-      title: 'Industrial Scrap Buyer in Kolkata',
+      title: 'Industrial Scrap Buyer',
       shortTag: 'Factory & Plant',
       icon: 'Factory',
       description:
@@ -133,7 +133,7 @@ export const siteData = {
     },
     {
       id: 'iron-scrap',
-      title: 'Iron Scrap Buyer in Kolkata',
+      title: 'Iron Scrap Buyer',
       shortTag: 'Ferrous Metals',
       icon: 'Hammer',
       description:
@@ -141,7 +141,7 @@ export const siteData = {
     },
     {
       id: 'ac-scrap',
-      title: 'AC Scrap Buyer in Kolkata',
+      title: 'AC Scrap Buyer',
       shortTag: 'HVAC & Cooling',
       icon: 'Wind',
       description:
@@ -149,7 +149,7 @@ export const siteData = {
     },
     {
       id: 'best-iron-scrap',
-      title: 'Best Iron Scrap Buyer in Kolkata',
+      title: 'Best Iron Scrap Buyer',
       shortTag: 'Bulk Ferrous',
       icon: 'Layers',
       description:
@@ -165,7 +165,7 @@ export const siteData = {
     },
     {
       id: 'best-scrap-buyer',
-      title: 'Best Scrap Buyer in Kolkata',
+      title: 'Best Scrap Buyer',
       shortTag: 'All-In-One Buyer',
       icon: 'Award',
       description:
@@ -173,11 +173,27 @@ export const siteData = {
     },
     {
       id: 'kabadiwala-merchant',
-      title: 'Kabadiwala & Scrap Merchant in Kolkata',
+      title: 'Kabadiwala & Scrap Merchant',
       shortTag: 'Doorstep Merchant',
       icon: 'Truck',
       description:
         'Dependable doorstep kabadiwala and wholesale scrap merchant available daily from 7 AM to 11:30 PM for small or bulk loads.',
+    },
+    {
+      id: 'copper-brass-scrap',
+      title: 'Copper & Brass Scrap Buyer',
+      shortTag: 'Non-Ferrous Metals',
+      icon: 'Cable',
+      description:
+        'We buy copper wire, pipes, coils, brass fittings, and other non-ferrous metal scrap with clear weighing and fair market rates.',
+    },
+    {
+      id: 'aluminium-scrap',
+      title: 'Aluminium Scrap Buyer',
+      shortTag: 'Non-Ferrous Metals',
+      icon: 'Recycle',
+      description:
+        'Sell aluminium sheets, sections, frames, utensils, and industrial offcuts with convenient pickup for household or bulk quantities.',
     },
   ],
 
